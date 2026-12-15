@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>쥐구멍 | Mouse Hole</title>
   <meta name="google-site-verification" content="XHnXVV34PoR_qhzvNEdV23Feir-l7HnrKLH1-10qrAM" />
+  <title>쥐구멍 | Mouse Hole</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -12,7 +12,6 @@
       --muted: #6b7280;
       --border: #e5e7eb;
       --card: #f9fafb;
-      --accent: #111827;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -21,18 +20,118 @@
         --muted: #9ca3af;
         --border: #262932;
         --card: #161920;
-        --accent: #e5e7eb;
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 48px 20px;
+      padding: 40px 20px 64px;
     }
     .container { max-width: 720px; margin: 0 auto; }
     header {
-      padding-bottom: 32px;
+      padding-bottom: 24px;
       border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    h1 { font-size: 1.85rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .en-name { font-weight: 400; color: var(--muted); }
+    .subtitle { color: var(--muted); font-size: 0.98rem; margin-bottom: 16px; }
+    nav { display: flex; gap: 16px; font-size: 0.9rem; }
+    nav a { color: var(--text); text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 1.15rem; margin-bottom: 12px; }
+    h3 { font-size: 1rem; margin: 20px 0 8px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 8px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .info-list { list-style: none; padding-left: 0; margin-bottom: 0; }
+    .info-list li {
+      display: flex;
+      gap: 12px;
+      padding: 5px 0;
+      margin-bottom: 0;
+    }
+    .info-list strong { min-width: 100px; color: var(--text); font-weight: 600; }
+    .info-list a { color: var(--muted); text-decoration: none; }
+    .info-list a:hover { text-decoration: underline; color: var(--text); }
+    hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>쥐구멍 <span class="en-name">Mouse Hole</span></h1>
+      <p class="subtitle">Mobile Application &amp; Indie Game Development Studio</p>
+      <nav>
+        <a href="#about">소개</a>
+        <a href="#contact">사업자 정보</a>
+        <a href="#privacy">개인정보처리방침</a>
+      </nav>
+    </header>
+
+    <section id="about">
+      <h2>소개 / About</h2>
+      <p>쥐구멍(Mouse Hole)은 모바일 애플리케이션과 인디 게임을 기획·개발하는 소프트웨어 스튜디오입니다.</p>
+      <p>Mouse Hole is an independent software studio building mobile applications and games for Android and cross-platform environments.</p>
+      <div class="card" style="margin-top: 16px;">
+        <p style="color: var(--text); font-weight: 600; margin-bottom: 4px;">Google Play 출시 준비 중 (Coming Soon)</p>
+        <p style="margin-bottom: 0;">새로운 안드로이드 앱과 게임이 곧 공개됩니다. 문의사항은 아래 이메일로 연락해 주세요.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>사업자 정보 및 문의 / Contact</h2>
+      <div class="card">
+        <ul class="info-list">
+          <li><strong>상호 / Name</strong><span>쥐구멍 (Mouse Hole)</span></li>
+          <li><strong>사업자번호</strong><span>000-00-00000</span></li>
+          <li><strong>문의 / Email</strong><a href="mailto:contact@example.com">contact@example.com</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <hr />
+
+    <section id="privacy">
+      <h2>개인정보처리방침 (Privacy Policy)</h2>
+      <p>시행일자: 2026년 12월 15일</p>
+      <p><strong>쥐구멍(Mouse Hole)</strong>은 제공하는 모바일 애플리케이션 이용자의 개인정보를 중요시하며 관련 법령을 준수합니다.</p>
+
+      <h3>1. 수집하는 정보 및 목적</h3>
+      <p>별도의 회원가입이 없는 앱의 경우 이용자를 직접 식별할 수 있는 개인정보를 자체 서버에 수집·저장하지 않습니다. 다만 앱 안정성 개선, 오류 분석, 광고 제공 또는 인앱결제 처리를 위해 아래 제3자 서비스가 기기 정보·광고 ID·오류 로그 등을 자동 수집할 수 있습니다.</p>
+      <ul>
+        <li>Google Play Services / Google Play Billing</li>
+        <li>Google AdMob (광고 포함 앱에 한함)</li>
+        <li>Firebase Analytics / Crashlytics (분석 기능 포함 앱에 한함)</li>
+      </ul>
+
+      <h3>2. 보유, 파기 및 문의</h3>
+      <p>이메일 문의로 전달받은 정보는 응대 완료 후 지체 없이 파기합니다. 앱 삭제 시 기기 내 데이터는 제거되며, 개인정보 관련 요청은 <a href="mailto:contact@example.com">contact@example.com</a>으로 연락해 주세요.</p>
+
+      <h3>Privacy Policy (English)</h3>
+      <p>Effective Date: December 15, 2026. <strong>Mouse Hole</strong> does not directly collect or store personally identifiable information on our own servers for apps without account registration. Third-party services such as Google Play Services, Google AdMob, or Firebase may collect technical diagnostics or advertising IDs under their respective policies. For inquiries or data deletion requests, contact <a href="mailto:contact@example.com">contact@example.com</a>.</p>
+    </section>
+
+    <footer>
+      &copy; 2026 Mouse Hole. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
