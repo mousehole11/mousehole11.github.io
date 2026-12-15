@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쥐구멍 | Jwigumeong</title>
+  <!-- Google Search Console HTML 태그 인증 시 아래 주석을 풀고 content 값만 교체 -->
+  <!-- <meta name="google-site-verification" content="여기에_인증코드_입력" /> -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --card: #f9fafb;
+      --accent: #111827;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #262932;
+        --card: #161920;
+        --accent: #e5e7eb;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 48px 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    h1 { font-size: 1.9rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    section { margin-bottom: 36px; }
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    p { color: var(--muted); margin-bottom: 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 0.95rem;
+    }
+    .info-list strong { min-width: 110px; color: var(--text); font-weight: 600; }
+    .info-list span, .info-list a { color: var(--muted); text-decoration: none; }
+    .info-list a:hover { text-decoration: underline; color: var(--accent); }
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--text); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>쥐구멍 <span style="font-weight: 400; color: var(--muted);">Jwigumeong</span></h1>
+      <p class="subtitle">Mobile Application &amp; Indie Game Development Studio</p>
+    </header>
+
+    <section>
+      <h2>소개 / About</h2>
+      <p>
+        쥐구멍(Jwigumeong)은 모바일 애플리케이션과 인디 게임을 기획·개발하는 소프트웨어 스튜디오입니다.
+      </p>
+      <p>
+        Jwigumeong is an independent software studio building mobile applications and games for Android and cross-platform environments.
+      </p>
+    </section>
+
+    <section>
+      <h2>앱 및 서비스 / Products</h2>
+      <div class="card">
+        <p style="margin-bottom: 0; color: var(--text); font-weight: 500;">Google Play 출시 준비 중 (Coming Soon on Google Play)</p>
+        <p style="margin-top: 6px; margin-bottom: 0; font-size: 0.92rem;">
+          새로운 안드로이드 앱과 게임이 곧 공개됩니다. 서비스 관련 문의는 아래 이메일로 연락해 주세요.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>사업자 정보 및 문의 / Contact</h2>
+      <div class="card">
+        <ul class="info-list">
+          <li><strong>상호 / Name</strong><span>쥐구멍 (Jwigumeong)</span></li>
+          <li><strong>사업자번호</strong><span>000-00-00000</span></li>
+          <li><strong>문의 / Email</strong><a href="mailto:contact@example.com">contact@example.com</a></li>
+          <li><strong>정책 / Policy</strong><a href="./privacy.html">개인정보처리방침 (Privacy Policy)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Jwigumeong. All rights reserved.</span>
+      <a href="./privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
+</body>
+</html>
