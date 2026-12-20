@@ -4,134 +4,799 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="XHnXVV34PoR_qhzvNEdV23Feir-l7HnrKLH1-10qrAM" />
-  <title>쥐구멍 | Mouse Hole</title>
+  <meta name="description" content="쥐구멍(Mouse Hole) — 일상의 번거로움을 단정하게 풀어내는 모바일 앱·인디 게임 개발 스튜디오" />
+  <title>쥐구멍 (Mouse Hole) — Mobile App Studio</title>
+  <link rel="icon" type="image/png" href="./assets/myels-icon.png" />
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --card: #f9fafb;
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F4F6;
+      --text: #191F28;
+      --text-secondary: #4E5968;
+      --text-muted: #8B95A1;
+      --border: #E5E8EB;
+      --blue: #3182F6;
+      --blue-dark: #1B64DA;
+      --blue-soft: #E8F3FF;
+      --green: #00A870;
+      --green-soft: #E6F9F2;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --shadow-sm: 0 1px 2px rgba(25, 31, 40, 0.04);
+      --shadow-md: 0 8px 28px rgba(25, 31, 40, 0.06);
+      --nav-bg: rgba(247, 248, 250, 0.82);
     }
+
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1115;
-        --text: #f3f4f6;
-        --muted: #9ca3af;
-        --border: #262932;
-        --card: #161920;
+        --bg: #0E1117;
+        --surface: #161B22;
+        --surface-subtle: #1F2630;
+        --text: #F3F6FA;
+        --text-secondary: #B6C0CC;
+        --text-muted: #8B95A1;
+        --border: #262E3A;
+        --blue: #4E96FF;
+        --blue-dark: #3182F6;
+        --blue-soft: rgba(49, 130, 246, 0.16);
+        --green: #34D399;
+        --green-soft: rgba(52, 211, 153, 0.15);
+        --amber: #FBBF24;
+        --amber-soft: rgba(251, 191, 36, 0.15);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+        --nav-bg: rgba(14, 17, 23, 0.82);
       }
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 40px 20px 64px;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 720px; margin: 0 auto; }
-    header {
-      padding-bottom: 24px;
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 32px;
     }
-    h1 { font-size: 1.85rem; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .en-name { font-weight: 400; color: var(--muted); }
-    .subtitle { color: var(--muted); font-size: 0.98rem; margin-bottom: 16px; }
-    nav { display: flex; gap: 16px; font-size: 0.9rem; }
-    nav a { color: var(--text); text-decoration: none; font-weight: 500; }
-    nav a:hover { text-decoration: underline; }
-    section { margin-bottom: 36px; }
-    h2 { font-size: 1.15rem; margin-bottom: 12px; }
-    h3 { font-size: 1rem; margin: 20px 0 8px; }
-    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 8px; }
-    ul { padding-left: 20px; margin-bottom: 12px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .info-list { list-style: none; padding-left: 0; margin-bottom: 0; }
-    .info-list li {
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
-      gap: 12px;
-      padding: 5px 0;
-      margin-bottom: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .info-list strong { min-width: 100px; color: var(--text); font-weight: 600; }
-    .info-list a { color: var(--muted); text-decoration: none; }
-    .info-list a:hover { text-decoration: underline; color: var(--text); }
-    hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
-    footer {
-      margin-top: 40px;
-      padding-top: 20px;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--text);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+    .brand-sub {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero h1 .accent { color: var(--blue); }
+    .hero-desc {
+      max-width: 600px;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 20px;
+      border-radius: 13px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+
+    /* Hero Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+    .section-head {
+      margin-bottom: 22px;
+    }
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* App Cards Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+    }
+    .app-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .app-meta { flex: 1; min-width: 0; }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-live { background: var(--green-soft); color: var(--green); }
+    .badge-soon { background: var(--amber-soft); color: var(--amber); }
+    .badge-cat { background: var(--surface-subtle); color: var(--text-secondary); }
+
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
+    }
+    .app-tagline {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .app-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .app-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
+    }
+    .btn-sm {
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .btn-ghost {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-disabled {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      cursor: default;
+    }
+
+    /* Principles 3-Column Bento */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .principle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .principle-num {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 3px 8px;
+      border-radius: 7px;
+      margin-bottom: 12px;
+    }
+    .principle-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .principle-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Privacy & Business Two-Column Section */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .panel-sub {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .doc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border-radius: 13px;
+      transition: background 0.14s ease;
+    }
+    .doc-item:hover { background: var(--blue-soft); }
+    .doc-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .doc-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .doc-arrow {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .biz-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .biz-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .biz-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .biz-key { color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
+    .biz-val { color: var(--text); font-weight: 700; text-align: right; word-break: break-all; }
+
+    .copy-feedback {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .copy-feedback.show { opacity: 1; }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 48px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .apps-grid,
+      .principles-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { gap: 14px; font-size: 0.84rem; }
+      .brand-sub { display: none; }
+      .hero { padding: 44px 0 28px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>쥐구멍 <span class="en-name">Mouse Hole</span></h1>
-      <p class="subtitle">Mobile Application &amp; Indie Game Development Studio</p>
-      <nav>
-        <a href="#about">소개</a>
-        <a href="#contact">사업자 정보</a>
-        <a href="#privacy">개인정보처리방침</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">MH</span>
+        <span>쥐구멍</span>
+        <span class="brand-sub">Mouse Hole</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#apps">출시 앱</a>
+        <a href="#studio">스튜디오</a>
+        <a href="#policies">정책</a>
+        <a href="#contact">문의</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <section id="about">
-      <h2>소개 / About</h2>
-      <p>쥐구멍(Mouse Hole)은 모바일 애플리케이션과 인디 게임을 기획·개발하는 소프트웨어 스튜디오입니다.</p>
-      <p>Mouse Hole is an independent software studio building mobile applications and games for Android and cross-platform environments.</p>
-      <div class="card" style="margin-top: 16px;">
-        <p style="color: var(--text); font-weight: 600; margin-bottom: 4px;">Google Play 출시 준비 중 (Coming Soon)</p>
-        <p style="margin-bottom: 0;">새로운 안드로이드 앱과 게임이 곧 공개됩니다. 문의사항은 아래 이메일로 연락해 주세요.</p>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Google Play 공식 등록 모바일 앱 스튜디오</span>
+      </div>
+      <h1>
+        일상의 번거로움을<br />
+        <span class="accent">단정하게 풀어내는</span> 앱을 만듭니다.
+      </h1>
+      <p class="hero-desc">
+        쥐구멍(Mouse Hole)은 금융 관리부터 생활 기록, 인디 게임까지
+        매일 꺼내 써도 부담 없는 안드로이드 모바일 앱을 기획하고 개발하는 독립 소프트웨어 스튜디오입니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#apps">출시 앱 살펴보기</a>
+        <a class="btn btn-secondary" href="#contact">제휴 · 고객 문의</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">서비스 라인업</div>
+          <div class="stat-value">금융 · 라이프스타일 앱</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">데이터 철학</div>
+          <div class="stat-value">가입 없는 기기 내 로컬 우선</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">공식 플랫폼</div>
+          <div class="stat-value">Google Play (Android)</div>
+        </div>
       </div>
     </section>
 
-    <section id="contact">
-      <h2>사업자 정보 및 문의 / Contact</h2>
-      <div class="card">
-        <ul class="info-list">
-          <li><strong>상호 / Name</strong><span>쥐구멍 (Mouse Hole)</span></li>
-          <li><strong>사업자번호</strong><span>000-00-00000</span></li>
-          <li><strong>문의 / Email</strong><a href="mailto:contact@example.com">contact@example.com</a></li>
-        </ul>
+    <!-- Apps Showcase -->
+    <section id="apps">
+      <div class="section-head">
+        <div class="section-eyebrow">Products</div>
+        <h2 class="section-title">우리가 만드는 앱</h2>
+        <p class="section-sub">직접 쓰면서 느낀 불편함을 해결하기 위해 하나씩 정성껏 만들었습니다.</p>
+      </div>
+
+      <div class="apps-grid">
+        <!-- App 1: MYELS -->
+        <article class="app-card">
+          <div>
+            <div class="app-top">
+              <div class="app-icon">
+                <img src="./assets/myels-icon.png" alt="MYELS 앱 아이콘" />
+              </div>
+              <div class="app-meta">
+                <div class="badge-row">
+                  <span class="badge badge-live">● Google Play 출시</span>
+                  <span class="badge badge-cat">금융</span>
+                </div>
+                <h3 class="app-title">MYELS</h3>
+                <p class="app-tagline">내 ELS 상환일·수익·청약 관리</p>
+              </div>
+            </div>
+            <p class="app-desc" style="margin-top: 16px;">
+              증권사마다 흩어져 있는 보유 ELS의 조기상환 일정, 기초자산 현재가, 예상 세후 수익과
+              연 2,000만원 금융소득 한도를 한눈에 추적합니다. 사진 캡처 OCR 등록과 홈 화면 위젯 4종을 지원합니다.
+            </p>
+            <div class="tag-list">
+              <span class="tag">DART·SEIBro 자동 수집</span>
+              <span class="tag">사진 OCR 빠른 등록</span>
+              <span class="tag">홈 위젯 4종</span>
+              <span class="tag">일반·ISA 세금 계산</span>
+            </div>
+          </div>
+          <div class="app-footer">
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://play.google.com/store/apps/details?id=com.mousehole.myels"
+              target="_blank"
+              rel="noopener"
+            >
+              Google Play에서 보기 ↗
+            </a>
+            <a class="btn btn-ghost btn-sm" href="./myels-privacy.html">개인정보처리방침</a>
+          </div>
+        </article>
+
+        <!-- App 2: 냉꾸 -->
+        <article class="app-card">
+          <div>
+            <div class="app-top">
+              <div class="app-icon" style="background: #FFF7ED; border-color: #FED7AA;">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <rect x="8" y="4" width="24" height="32" rx="6" fill="#FFFFFF" stroke="#F97316" stroke-width="2.4" />
+                  <line x1="8" y1="17" x2="32" y2="17" stroke="#F97316" stroke-width="2.2" />
+                  <line x1="27" y1="9" x2="27" y2="13" stroke="#FB923C" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="27" y1="21" x2="27" y2="27" stroke="#FB923C" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="16" cy="11" r="2.6" fill="#FDBA74" />
+                  <circle cx="17" cy="25" r="3.4" fill="#34D399" />
+                </svg>
+              </div>
+              <div class="app-meta">
+                <div class="badge-row">
+                  <span class="badge badge-soon">● 출시 준비 중</span>
+                  <span class="badge badge-cat">라이프스타일</span>
+                </div>
+                <h3 class="app-title">냉꾸</h3>
+                <p class="app-tagline">냉장고 꾸미기 &amp; 집밥 스탬프 달력</p>
+              </div>
+            </div>
+            <p class="app-desc" style="margin-top: 16px;">
+              귀여운 식재료 스티커와 내 앨범 사진으로 냉장고를 다이어리처럼 꾸미고,
+              소비기한 임박 알림과 집밥 완료 스탬프 달력까지 회원가입 없이 기기 내에서 안전하게 관리합니다.
+            </p>
+            <div class="tag-list">
+              <span class="tag">커스텀 냉장고 다꾸</span>
+              <span class="tag">소비기한 푸시 알림</span>
+              <span class="tag">집밥 스탬프 달력</span>
+              <span class="tag">광고 없음 · 로컬 저장</span>
+            </div>
+          </div>
+          <div class="app-footer">
+            <span class="btn btn-disabled btn-sm">Google Play 출시 준비 중</span>
+            <a class="btn btn-ghost btn-sm" href="./naengkku-privacy.html">개인정보처리방침</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <hr />
+    <!-- Studio Principles -->
+    <section id="studio">
+      <div class="section-head">
+        <div class="section-eyebrow">Studio</div>
+        <h2 class="section-title">쥐구멍이 앱을 만드는 기준</h2>
+        <p class="section-sub">Mouse Hole is an independent software studio crafting focused mobile tools and games.</p>
+      </div>
 
-    <section id="privacy">
-      <h2>개인정보처리방침 (Privacy Policy)</h2>
-      <p>시행일자: 2026년 12월 15일</p>
-      <p><strong>쥐구멍(Mouse Hole)</strong>은 제공하는 모바일 애플리케이션 이용자의 개인정보를 중요시하며 관련 법령을 준수합니다.</p>
-
-      <h3>1. 수집하는 정보 및 목적</h3>
-      <p>별도의 회원가입이 없는 앱의 경우 이용자를 직접 식별할 수 있는 개인정보를 자체 서버에 수집·저장하지 않습니다. 다만 앱 안정성 개선, 오류 분석, 광고 제공 또는 인앱결제 처리를 위해 아래 제3자 서비스가 기기 정보·광고 ID·오류 로그 등을 자동 수집할 수 있습니다.</p>
-      <ul>
-        <li>Google Play Services / Google Play Billing</li>
-        <li>Google AdMob (광고 포함 앱에 한함)</li>
-        <li>Firebase Analytics / Crashlytics (분석 기능 포함 앱에 한함)</li>
-      </ul>
-
-      <h3>2. 보유, 파기 및 문의</h3>
-      <p>이메일 문의로 전달받은 정보는 응대 완료 후 지체 없이 파기합니다. 앱 삭제 시 기기 내 데이터는 제거되며, 개인정보 관련 요청은 <a href="mailto:contact@example.com">contact@example.com</a>으로 연락해 주세요.</p>
-
-      <h3>Privacy Policy (English)</h3>
-      <p>Effective Date: December 15, 2026. <strong>Mouse Hole</strong> does not directly collect or store personally identifiable information on our own servers for apps without account registration. Third-party services such as Google Play Services, Google AdMob, or Firebase may collect technical diagnostics or advertising IDs under their respective policies. For inquiries or data deletion requests, contact <a href="mailto:contact@example.com">contact@example.com</a>.</p>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <span class="principle-num">01</span>
+          <h3>프라이버시 우선 설계</h3>
+          <p>불필요한 회원가입이나 개인 금융·생활 데이터의 외부 서버 수집을 지양하고, 기기 내 로컬 저장과 투명한 정책을 기본 원칙으로 삼습니다.</p>
+        </div>
+        <div class="principle-card">
+          <span class="principle-num">02</span>
+          <h3>군더더기 없는 사용성</h3>
+          <p>매일 열어보는 도구일수록 첫 화면에서 핵심 숫자와 할 일이 바로 보여야 합니다. 복잡한 기능보다 명확한 흐름과 빠른 반응에 집중합니다.</p>
+        </div>
+        <div class="principle-card">
+          <span class="principle-num">03</span>
+          <h3>꾸준한 개선과 소통</h3>
+          <p>스토어 출시에서 멈추지 않고, 실제 사용 중 발견되는 불편함과 사용자 제안을 빠르게 업데이트로 반영합니다.</p>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      &copy; 2026 Mouse Hole. All rights reserved.
-    </footer>
-  </div>
+    <!-- Policies & Contact -->
+    <section id="policies">
+      <div class="info-grid">
+        <!-- Privacy Hub -->
+        <div class="panel">
+          <h3>개인정보처리방침 및 정책 문서</h3>
+          <p class="panel-sub">각 앱의 데이터 처리 방식과 광고 인증 파일(app-ads.txt)을 투명하게 공개합니다.</p>
+          <div class="doc-list">
+            <a class="doc-item" href="./myels-privacy.html">
+              <div>
+                <div class="doc-title">MYELS 개인정보처리방침</div>
+                <div class="doc-sub">com.mousehole.myels · 로컬 저장 · Google AdMob 안내</div>
+              </div>
+              <span class="doc-arrow">&rarr;</span>
+            </a>
+            <a class="doc-item" href="./naengkku-privacy.html">
+              <div>
+                <div class="doc-title">냉꾸 개인정보처리방침</div>
+                <div class="doc-sub">com.naengkku.app · 100% 로컬 저장 · 광고 없음</div>
+              </div>
+              <span class="doc-arrow">&rarr;</span>
+            </a>
+            <a class="doc-item" href="./privacy.html">
+              <div>
+                <div class="doc-title">쥐구멍 통합 개인정보처리방침 (KO / EN)</div>
+                <div class="doc-sub">Mouse Hole General Privacy Policy</div>
+              </div>
+              <span class="doc-arrow">&rarr;</span>
+            </a>
+            <a class="doc-item" href="./app-ads.txt">
+              <div>
+                <div class="doc-title">app-ads.txt</div>
+                <div class="doc-sub">Authorized Digital Sellers (Google AdMob)</div>
+              </div>
+              <span class="doc-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Business / Contact -->
+        <div class="panel" id="contact">
+          <h3>개발사 정보 및 고객 문의</h3>
+          <p class="panel-sub">앱 사용 문의, 오류 제보, 개인정보 관련 요청 및 협업 제안은 아래 이메일로 연락해 주세요.</p>
+          <ul class="biz-list">
+            <li>
+              <span class="biz-key">상호 / Developer</span>
+              <span class="biz-val">쥐구멍 (Mouse Hole)</span>
+            </li>
+            <li>
+              <span class="biz-key">플랫폼</span>
+              <span class="biz-val">Google Play (Android)</span>
+            </li>
+            <li>
+              <span class="biz-key">공식 웹사이트</span>
+              <span class="biz-val">mousehole11.github.io</span>
+            </li>
+            <li>
+              <span class="biz-key">고객지원 이메일</span>
+              <span class="biz-val"><a href="mailto:27kihoon@gmail.com">27kihoon@gmail.com</a></span>
+            </li>
+          </ul>
+          <div>
+            <a class="btn btn-primary btn-sm" href="mailto:27kihoon@gmail.com">이메일 보내기</a>
+            <button type="button" class="btn btn-secondary btn-sm" id="copyEmailBtn" style="margin-left: 6px;">
+              이메일 복사
+            </button>
+            <span class="copy-feedback" id="copyFeedback">복사됨</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 쥐구멍 (Mouse Hole). All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./myels-privacy.html">MYELS 개인정보처리방침</a>
+        <a href="./naengkku-privacy.html">냉꾸 개인정보처리방침</a>
+        <a href="./privacy.html">통합 정책</a>
+        <a href="mailto:27kihoon@gmail.com">27kihoon@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copyEmailBtn');
+      var fb = document.getElementById('copyFeedback');
+      if (!btn || !fb) return;
+      btn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('27kihoon@gmail.com').then(function () {
+            fb.classList.add('show');
+            setTimeout(function () { fb.classList.remove('show'); }, 1800);
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
